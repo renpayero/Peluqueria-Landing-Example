@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: peluqueria-landing
+    ports:
+      - "8090:8090"
+    restart: unless-stopped
+    networks:
+      - default
+      - npm_network
+
+networks:
+  npm_network:
+    external: true
+    name: nginx_default
